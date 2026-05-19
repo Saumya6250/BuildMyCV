@@ -1,21 +1,9 @@
--- ========================================
--- RESUME BUILDER - MYSQL DATABASE SCHEMA
--- ========================================
--- This file creates all tables for storing resume data
--- Each section (education, skills, experience, etc.) 
--- has its own table linked to the main resume
 
--- Run this ONCE in MySQL Workbench
--- ========================================
 
 -- Create main database
 CREATE DATABASE IF NOT EXISTS resume_db;
 USE resume_db;
 
--- ========================================
--- MAIN RESUME TABLE
--- ========================================
--- Stores basic personal information
 CREATE TABLE IF NOT EXISTS resumes (
     id INT PRIMARY KEY AUTO_INCREMENT,
     
@@ -37,11 +25,7 @@ CREATE TABLE IF NOT EXISTS resumes (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- ========================================
--- EDUCATION TABLE
--- ========================================
--- Stores multiple education entries
--- One resume can have multiple education records
+
 CREATE TABLE IF NOT EXISTS education (
     id INT PRIMARY KEY AUTO_INCREMENT,
     resume_id INT NOT NULL,
@@ -59,11 +43,7 @@ CREATE TABLE IF NOT EXISTS education (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- SKILLS TABLE
--- ========================================
--- Stores multiple skills
--- Type: 'technical' or 'soft'
+
 CREATE TABLE IF NOT EXISTS skills (
     id INT PRIMARY KEY AUTO_INCREMENT,
     resume_id INT NOT NULL,
@@ -77,11 +57,6 @@ CREATE TABLE IF NOT EXISTS skills (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- EXPERIENCE TABLE
--- ========================================
--- Stores work experience / internship
--- One resume can have multiple experiences
 CREATE TABLE IF NOT EXISTS experience (
     id INT PRIMARY KEY AUTO_INCREMENT,
     resume_id INT NOT NULL,
@@ -96,10 +71,7 @@ CREATE TABLE IF NOT EXISTS experience (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- PROJECTS TABLE
--- ========================================
--- Stores project information
+
 -- One resume can have multiple projects
 CREATE TABLE IF NOT EXISTS projects (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -116,10 +88,7 @@ CREATE TABLE IF NOT EXISTS projects (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- CERTIFICATIONS TABLE
--- ========================================
--- Stores certificates/courses
+
 CREATE TABLE IF NOT EXISTS certifications (
     id INT PRIMARY KEY AUTO_INCREMENT,
     resume_id INT NOT NULL,
@@ -132,10 +101,6 @@ CREATE TABLE IF NOT EXISTS certifications (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- ACHIEVEMENTS TABLE
--- ========================================
--- Stores achievements/awards
 -- Type: "Hackathon", "GATE", "Research Paper", etc.
 CREATE TABLE IF NOT EXISTS achievements (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -148,10 +113,4 @@ CREATE TABLE IF NOT EXISTS achievements (
     FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE CASCADE
 );
 
--- ========================================
--- SAMPLE QUERY TO VERIFY
--- ========================================
--- SHOW TABLES;
--- DESCRIBE resumes;
--- DESCRIBE education;
--- ... and so on for other tables
+
